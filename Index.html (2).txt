@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Top Up Diamond Free Fire</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#0f172a,#1e293b);
+color:white;
+}
+
+.header{
+background:#ff7a00;
+padding:15px;
+text-align:center;
+font-size:22px;
+font-weight:bold;
+}
+
+.container{
+max-width:500px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:#1e293b;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.5);
+}
+
+input{
+width:100%;
+padding:10px;
+margin-top:10px;
+border-radius:6px;
+border:none;
+}
+
+.diamond-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+margin-top:15px;
+}
+
+.diamond{
+background:#334155;
+padding:15px;
+border-radius:8px;
+cursor:pointer;
+text-align:center;
+}
+
+.diamond:hover{
+background:#ff7a00;
+}
+
+.selected{
+background:#ff7a00;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:20px;
+background:#ff7a00;
+border:none;
+border-radius:6px;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+.status{
+margin-top:20px;
+text-align:center;
+font-size:18px;
+}
+
+.wait{
+color:yellow;
+}
+
+.success{
+color:lightgreen;
+}
+
+.order{
+margin-top:10px;
+font-size:14px;
+color:#cbd5f5;
+text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+🔥 TOP UP DIAMOND FREE FIRE
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<label>ID Free Fire</label>
+<input type="text" id="playerid" placeholder="Masukkan ID Player">
+
+<h3>Pilih Diamond</h3>
+
+<div class="diamond-grid">
+
+<div class="diamond" onclick="pilih(this,'100 Diamond - Rp20.000')">
+💎 100
+</div>
+
+<div class="diamond" onclick="pilih(this,'140 Diamond - Rp25.000')">
+💎 140
+</div>
+
+<div class="diamond" onclick="pilih(this,'160 Diamond - Rp30.000')">
+💎 160
+</div>
+
+<div class="diamond" onclick="pilih(this,'200 Diamond - Rp35.000')">
+💎 200
+</div>
+
+<div class="diamond" onclick="pilih(this,'250 Diamond - Rp40.000')">
+💎 250
+</div>
+
+<div class="diamond" onclick="pilih(this,'300 Diamond - Rp50.000')">
+💎 300
+
+<div class="diamond" onclick="pilih(this,'400
+Diamond - Rp60.000')">
+💎 400
+</div>
+
+<div class="diamond" onclick="pilih(this,'475
+Diamond - Rp70.000')">
+💎 475
+</div>
+
+<div class="diamond" onclick="pilih(this,'565 Diamond - Rp80.000')">
+💎 565
+</div>
+
+
+<div class="diamond" onclick="pilih(this,'645 Diamond - Rp90.000')">
+💎 645
+</div>
+
+
+<div class="diamond" onclick="pilih(this,'720 Diamond - Rp100.000')">
+💎 720
+</div>
+
+
+<button onclick="pesan()">Buat Pesanan</button>
+
+<div id="order" class="order"></div>
+
+<div id="status" class="status"></div>
+
+<button id="confirmBtn" onclick="konfirmasi()" style="display:none;">
+Konfirmasi Agen
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let paket = "";
+
+function pilih(el,value){
+
+let items=document.querySelectorAll(".diamond");
+items.forEach(i=>i.classList.remove("selected"));
+
+el.classList.add("selected");
+paket=value;
+
+}
+
+function pesan(){
+
+let id=document.getElementById("playerid").value;
+
+if(id=="" || paket==""){
+alert("Isi ID dan pilih diamond!");
+return;
+}
+
+let order=Math.floor(Math.random()*9000)+1000;
+
+document.getElementById("order").innerHTML=
+"Order ID : #"+order+"<br>"+paket;
+
+document.getElementById("status").innerHTML=
+"⏳ Menunggu pembayaran CASH";
+
+document.getElementById("status").className="status wait";
+
+document.getElementById("confirmBtn").style.display="block";
+
+}
+
+function konfirmasi(){
+
+document.getElementById("status").innerHTML=
+"✔ Pembayaran diterima - Diamond berhasil dikirim";
+
+document.getElementById("status").className="status success";
+
+}
+
+</script>
+
+</body>
+</html>
